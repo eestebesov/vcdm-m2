@@ -111,6 +111,42 @@ python code/run_vcdm_rubicon2_isw_en.py --selftest
 python code/run_vcdm_rubicon3_growth_en.py --selftest
 ```
 
+The standalone perturbation and growth audits (Rubicon 2 and Rubicon 3) also run out of the box without downloading Cobaya likelihood packages, reproducing the `EXACT VCDM vs. PPF` shadow-mode check, ISW tomography, 10-bin RSD $f\sigma_8(z)$ comparison, and DES Y6 / KiDS-Legacy / ACT DR6 budget:
+
+```bash
+python code/run_vcdm_rubicon2_isw_en.py --mode standalone --benchmark both
+python code/run_vcdm_rubicon3_growth_en.py --mode standalone --benchmark both
+```
+
+### 2. Installing Cobaya Likelihood Data
+To reproduce the full raw-likelihood MCMC runs and CAMB/Cobaya cross-checks, install the required likelihood packages into `./packages` and verify the environment:
+
+```bash
+python code/run_vcdm_m2_full_benchmark_en.py --cmb camspec --sn none --install --packages ./packages
+python code/run_vcdm_m2_full_benchmark_en.py --cmb pactspt --sn desdovekie --install --packages ./packages
+python code/run_vcdm_m2_full_benchmark_en.py --doctor --packages ./packages
+```
+
+### 3. Reproducing the Main Benchmarks & Full Audits
+* **9-model Bayesian MCMC (`Set I` and `Set II`, writes chains to `./chains` and reports/dashboards to `./reports`):**
+  ```bash
+  # Set I: Planck PR4 CamSpec + LoLLiPoP + PR4 Lensing + DESI DR2 (no SN)
+  python code/run_vcdm_m2_full_benchmark_en.py --cmb camspec --sn none --suite full --mcmc --packages ./packages
+
+  # Set II: Planck + ACT DR6 + SPT-3G D1 + PR4 Lensing + DESI DR2 + DES-Dovekie
+  python code/run_vcdm_m2_full_benchmark_en.py --cmb pactspt --sn desdovekie --suite full --mcmc --packages ./packages
+  ```
+  *(Use `--check` before `--mcmc` to test a single likelihood evaluation per model, or `--report-only` to regenerate tables and dashboards from existing chains.)*
+* **5-strike C++17 background stress test (writes to `./reports_torture`):**
+  ```bash
+  python code/run_vcdm_torture_test_en.py --threads 1 --packages ./packages
+  ```
+* **Full CAMB + Cobaya perturbation and lensing audits (`./reports_rubicon2`, `./reports_rubicon3`):**
+  ```bash
+  python code/run_vcdm_rubicon2_isw_en.py --mode camb-lowl --benchmark both --packages ./packages
+  python code/run_vcdm_rubicon3_growth_en.py --mode camb-lensing --benchmark both --packages ./packages
+  ```
+
 *(Note: AI assistance was used for mathematical formalization, pipeline coding, and literature cross-checking, as disclosed openly in both documents. Independent verification of the open-source pipeline and an alternative `CLASS-VCDM` cross-check are strongly encouraged.)*
 
 ---
