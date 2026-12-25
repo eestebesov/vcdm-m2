@@ -3,9 +3,7 @@
 [![Code License: MIT](https://img.shields.io/badge/Code%20License-MIT-blue.svg)](LICENSE)
 [![Text & Figures: CC BY 4.0](https://img.shields.io/badge/Text%20%26%20Figures-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0009--5030--1251-A6CE39.svg)](https://orcid.org/0009-0009-5030-1251)
-<!-- Uncomment after Zenodo mints the DOI for release v1.0.0:
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
--->
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25634981.svg)](https://doi.org/10.5281/zenodo.25634981)
 
 **`VCDM-M2`** is a strictly **parameter-free ($\Delta k = 0$)** dynamical dark energy model in which the effective cosmological constant is proportional to the growth rate of the Hubble-horizon Bekenstein–Hawking entropy, embedded ghost-free within type-II minimally modified gravity (**VCDM**).
 

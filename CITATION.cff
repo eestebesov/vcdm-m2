@@ -10,8 +10,7 @@ authors:
     orcid: "https://orcid.org/0009-0009-5030-1251"
 repository-code: "https://github.com/eestebesov/vcdm-m2"
 url: "https://github.com/eestebesov/vcdm-m2"
-# Uncomment and insert the Zenodo DOI minted automatically after publishing release v1.0.0:
-# doi: "10.5281/zenodo.XXXXXXX"
+doi: "10.5281/zenodo.25634981"
 license: MIT
 keywords:
   - observational cosmology
