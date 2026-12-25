@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this code, model, or accompanying papers in your research, please cite this repository."
+type: software
+title: "VCDM-M2: Parameter-Free Dynamical Dark Energy from the Horizon Entropy Growth Rate"
+version: "1.0.0"
+date-released: "2026-12-25"
+authors:
+  - family-names: "Estebesov"
+    given-names: "Elnur"
+    orcid: "https://orcid.org/0009-0009-5030-1251"
+repository-code: "https://github.com/eestebesov/vcdm-m2"
+url: "https://github.com/eestebesov/vcdm-m2"
+# Uncomment and insert the Zenodo DOI minted automatically after publishing release v1.0.0:
+# doi: "10.5281/zenodo.XXXXXXX"
+license: MIT
+keywords:
+  - observational cosmology
+  - dynamical dark energy
+  - VCDM
+  - minimally modified gravity
+  - horizon thermodynamics
+  - Bayesian model selection
+  - DESI DR2
+  - Planck PR4
+  - Cobaya
+  - CAMB
+abstract: >-
+  Reproducible Cobaya/CAMB MCMC pipeline, C++17 stress-test engine, linear perturbation audit,
+  technical paper, and conceptual companion essay for VCDM-M2: a strictly parameter-free (Δk = 0)
+  dynamical dark energy model in which the effective cosmological constant is proportional to the
+  Hubble-horizon Bekenstein-Hawking entropy growth rate, realized ghost-free within type-II
+  minimally modified gravity (VCDM). Source code is licensed under MIT; manuscripts and figures
+  (paper/, treatise/, figures/) are licensed under CC BY 4.0.
