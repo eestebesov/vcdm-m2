@@ -46,29 +46,29 @@ In this paper we investigate this 0-parameter equation coupled to VCDM (the `VCD
 
 Consider a spatially flat Friedmann–Lemaître–Robertson–Walker (FLRW) metric with scale factor $a(t)$, Hubble parameter $H = \dot{a}/a$, and standard independent conservation of matter, radiation, and massive neutrinos:
 
-$$\dot{\rho}_i + 3H(\rho_i + p_i) = 0, \qquad i \in \lbrace b, c, \gamma, \nu \rbrace. \tag{1}$$
+$$\dot{\rho}_i + 3H(\rho_i + p_i) = 0, \qquad i \in \lbrace b, c, \gamma, \nu \rbrace. \qquad \text{(1)}$$
 
 The dimensionless Bekenstein–Hawking entropy of the apparent (Hubble) horizon of radius $R_H = c/H$ (in nats, $k_B = 1$) and its growth rate are
 
-$$S_H(t) = \frac{A_H}{4\ell_P^2} = \frac{\pi R_H^2}{\ell_P^2} = \frac{\pi c^2}{\ell_P^2 H^2}, \qquad \frac{dS_H}{dt} = -\frac{2\pi c^2}{\ell_P^2}\thinspace\frac{\dot{H}}{H^3} = \frac{2\pi R_H \dot{R}_H}{\ell_P^2} \quad [\text{s}^{-1}], \tag{2}$$
+$$S_H(t) = \frac{A_H}{4\ell_P^2} = \frac{\pi R_H^2}{\ell_P^2} = \frac{\pi c^2}{\ell_P^2 H^2}, \qquad \frac{dS_H}{dt} = -\frac{2\pi c^2}{\ell_P^2}\thinspace\frac{\dot{H}}{H^3} = \frac{2\pi R_H \dot{R}_H}{\ell_P^2} \quad [\text{s}^{-1}], \qquad \text{(2)}$$
 
 where $A_H = 4\pi R_H^2$ is the horizon surface area and $\ell_P = \sqrt{\hbar G / c^3}$ is the Planck length.
 
 We postulate an effective negative-feedback macro-law in which the effective cosmological constant $\Lambda_{\mathrm{eff}}\enspace [\text{m}^{-2}]$ is proportional to the horizon entropy generation rate per unit light-travel distance $d(ct)$:
 
-$$\Lambda_{\mathrm{eff}}(t) = \frac{\ell_P^2}{V_{\ast}^{(\Lambda)}}\thinspace\frac{dS_H}{d(ct)} = \frac{\ell_P^2}{c\thinspace V_{\ast}^{(\Lambda)}}\thinspace\frac{dS_H}{dt} \quad \Longleftrightarrow \quad \rho_{\mathrm{DE}}(t)\thinspace c^2 = \frac{c^4}{8\pi G}\Lambda_{\mathrm{eff}} = \frac{\hbar}{8\pi V_{\ast}^{(\Lambda)}}\thinspace\frac{dS_H}{dt} \quad [\text{J/m}^3], \tag{3}$$
+$$\Lambda_{\mathrm{eff}}(t) = \frac{\ell_P^2}{V_{\ast}^{(\Lambda)}}\thinspace\frac{dS_H}{d(ct)} = \frac{\ell_P^2}{c\thinspace V_{\ast}^{(\Lambda)}}\thinspace\frac{dS_H}{dt} \quad \Longleftrightarrow \quad \rho_{\mathrm{DE}}(t)\thinspace c^2 = \frac{c^4}{8\pi G}\Lambda_{\mathrm{eff}} = \frac{\hbar}{8\pi V_{\ast}^{(\Lambda)}}\thinspace\frac{dS_H}{dt} \quad [\text{J/m}^3], \qquad \text{(3)}$$
 
 where $V_{\ast}^{(\Lambda)} = \mathrm{const}\enspace [\text{m}^3]$ is the single dimensional volume macro-constant. Passing from $\Lambda_{\mathrm{eff}}$ to energy density $\rho_{\mathrm{DE}} c^2$ cancels the external factors of $G$ and $c$ exactly via $\ell_P^2 = \hbar G/c^3$ (while retaining them inside $S_H$).
 
 Substituting Eqs. (2)–(3) into the first Friedmann equation $H^2 = \frac{8\pi G}{3}(\rho_m + \rho_r) + \frac{c^2}{3}\Lambda_{\mathrm{eff}}$ yields a closed first-order differential equation for $H(t)$:
 
-$$H^2 + \frac{c^3}{V_{\ast}}\thinspace\frac{\dot{H}}{H^3} = \frac{8\pi G}{3}\left(\rho_m + \rho_r\right), \qquad \alpha \equiv \frac{c^3}{V_{\ast}}\enspace [\text{s}^{-3}], \qquad V_{\ast}^{(\Lambda)} = \frac{2\pi}{3}\thinspace V_{\ast}, \qquad V_{\mathrm{buf}} \equiv 4 V_{\ast}^{(\Lambda)} = \frac{8\pi}{3}\thinspace V_{\ast}. \tag{4}$$
+$$H^2 + \frac{c^3}{V_{\ast}}\thinspace\frac{\dot{H}}{H^3} = \frac{8\pi G}{3}\left(\rho_m + \rho_r\right), \qquad \alpha \equiv \frac{c^3}{V_{\ast}}\enspace [\text{s}^{-3}], \qquad V_{\ast}^{(\Lambda)} = \frac{2\pi}{3}\thinspace V_{\ast}, \qquad V_{\mathrm{buf}} \equiv 4 V_{\ast}^{(\Lambda)} = \frac{8\pi}{3}\thinspace V_{\ast}. \qquad \text{(4)}$$
 
 All three volume scales ($V_{\ast}$, $V_{\ast}^{(\Lambda)}$, and $V_{\mathrm{buf}}$) differ only by order-unity geometric factors and represent one and the same macro-constant.
 
 Switching to the logarithmic variable $N = \ln a$, and defining the dimensionless Hubble rate $E(N) = H(N)/H_0$, normalized dark-energy density $u(N) = \rho_{\mathrm{DE}}(N)/\rho_{\mathrm{DE}}(0)$, and baseline matter-plus-radiation sum $b(N) \equiv (\rho_m(N)+\rho_r(N))/\rho_{c,0}$, Eq. (4) reduces to a stiff, stable first-order ODE:
 
-$$u'(N) = \mathrm{src}(N) - \frac{2 s_0}{\Omega_{\mathrm{DE},0}}\thinspace E(N)^3\thinspace u(N), \qquad E^2(N) = b(N) + \Omega_{\mathrm{DE},0}\thinspace u(N), \tag{5}$$
+$$u'(N) = \mathrm{src}(N) - \frac{2 s_0}{\Omega_{\mathrm{DE},0}}\thinspace E(N)^3\thinspace u(N), \qquad E^2(N) = b(N) + \Omega_{\mathrm{DE},0}\thinspace u(N), \qquad \text{(5)}$$
 
 where $\mathrm{src}(N) \equiv -b'(N)/\Omega_{\mathrm{DE},0}$ and the dimensionless parameter is $s_0 \equiv -\frac{H'(0)}{H(0)} = \Omega_{\mathrm{DE},0}\thinspace (V_{\ast} / R_{H0}^3)$. Although Eq. (5) is a first-order differential equation, its initial condition $u(N_{\mathrm{ini}})$ **does not introduce an extra degree of freedom**: for any small perturbation $\delta u(N)$ around the quasi-stationary branch, the linearized homogeneous equation is exactly $\delta u' = -\frac{2s_0}{\Omega_{\mathrm{DE},0}}E^3\left(1 + \frac{3}{2}\Omega_{\mathrm{DE}}\right)\delta u$. Since $\Omega_{\mathrm{DE}} \ll 1$ and $E^3 \propto e^{-6N}$ during radiation domination, any departure from the early attractor is damped super-exponentially ($\propto \exp[-\mathrm{const}\cdot e^{-6N_{\mathrm{ini}}}]$) within a tiny fraction of an $e$-fold, completely erasing memory of $u(N_{\mathrm{ini}})$. Equivalently, integrating backward from $u(0) = 1$ (spatial flatness $\Omega_m + \Omega_r + \Omega_{\mathrm{DE},0} = 1$) selects a unique critical value of $s_0$ yielding a regular solution as $a \to 0$. Hence the number of extra free dark-energy parameters is strictly $\Delta k = 0$.
 
@@ -83,16 +83,16 @@ Four characteristic dynamical properties follow directly from Eqs. (4)–(5) wit
 2. **Smooth Quintom-B phantom crossing:** because $u(N)$ grows at early times (phantom regime $w_{\mathrm{DE}} < -1$) while the damping term $E^3 u$ overtakes the declining source $\mathrm{src}(N)$ as $E \to 1$, the density $\rho_{\mathrm{DE}}(z)$ passes through a **smooth maximum** ($u'(N_\times) = 0 \iff w_{\mathrm{DE}}(z_\times) = -1$) at $z_\times = 0.541\text{–}0.542 \pm 0.009$ and enters the quintessence regime ($w_{\mathrm{DE}} > -1$), reaching $w_0 = -0.876 \pm 0.001$ today.
 3. **Decaying vacuum future (no eternal de Sitter horizon):** as $\rho_m, \rho_r \to 0$, Eq. (4) becomes
 
-   $$R_H^3\thinspace\dot{R}_H = c V_{\ast} = \mathrm{const} \quad \Longleftrightarrow \quad \frac{d(S_H^2)}{dt} = D_S \equiv \frac{4\pi^2 c V_{\ast}}{\ell_P^4} = \mathrm{const}, \tag{6}$$
+   $$R_H^3\thinspace\dot{R}_H = c V_{\ast} = \mathrm{const} \quad \Longleftrightarrow \quad \frac{d(S_H^2)}{dt} = D_S \equiv \frac{4\pi^2 c V_{\ast}}{\ell_P^4} = \mathrm{const}, \qquad \text{(6)}$$
 
    which integrates exactly to
 
-   $$R_H(t) = (4 c V_{\ast} t)^{1/4}, \qquad S_H(t) \propto t^{1/2}, \qquad \rho_{\mathrm{DE}}(t) \propto t^{-1/2}, \qquad a(t) \sim \exp\left[\frac{4}{3}\left(\frac{\alpha}{4}\right)^{1/4} t^{3/4}\right]. \tag{7}$$
+   $$R_H(t) = (4 c V_{\ast} t)^{1/4}, \qquad S_H(t) \propto t^{1/2}, \qquad \rho_{\mathrm{DE}}(t) \propto t^{-1/2}, \qquad a(t) \sim \exp\left[\frac{4}{3}\left(\frac{\alpha}{4}\right)^{1/4} t^{3/4}\right]. \qquad \text{(7)}$$
 
    In the strict vacuum limit, solution (7) coincides with the $f = 3/4$ special case of Barrow's "intermediate expansion" (Barrow 1990 [19]). In the asymptotic future, $w_{\mathrm{DE}}(t) = -1 + \frac{1}{3(4\alpha)^{1/4} t^{3/4}} \to -1^+$ from above: the Universe continues to accelerate, but without forming a static eternal de Sitter horizon.
 4. **Generalized family for stress testing:** to test the rigidity of selecting specifically the exponent $q = 4$ and linearity in $\dot{R}_H$ ($m = 1$), Section 5.1 considers the two-parameter generalization $\Omega_{\mathrm{DE}} \propto R_H^{q-1} (\dot{R}_H/c)^m$ and an admixture of a bare constant $\Lambda_0$ with fraction $1 - f_{\mathrm{dyn}}$:
 
-   $$E^2(N) = b(N) + \Omega_{\mathrm{DE},0}\left[(1 - f_{\mathrm{dyn}}) + v(N)\right], \qquad v'(N) = \mathrm{src}(N) - \kappa\thinspace E^{2+(q-3)/m}\thinspace v^{1/m}, \quad v(0) = f_{\mathrm{dyn}}, \tag{8}$$
+   $$E^2(N) = b(N) + \Omega_{\mathrm{DE},0}\left[(1 - f_{\mathrm{dyn}}) + v(N)\right], \qquad v'(N) = \mathrm{src}(N) - \kappa\thinspace E^{2+(q-3)/m}\thinspace v^{1/m}, \quad v(0) = f_{\mathrm{dyn}}, \qquad \text{(8)}$$
 
    where `VCDM-M2` corresponds to the exact integer node $(q = 4, m = 1, f_{\mathrm{dyn}} = 1)$, and $\Lambda\text{CDM}$ corresponds to the limit $f_{\mathrm{dyn}} = 0$.
 
@@ -102,17 +102,17 @@ Direct crossing of $w_{\mathrm{DE}} = -1$ in single-field quintessence is forbid
 
 For any regular background $H(t)$ with $\dot{H} < 0$, the VCDM potential $V(\phi)$ is uniquely reconstructed from the background equations (in units $M_{\mathrm{Pl}} = 1$, $3H^2 = \rho_{\mathrm{tot}}$, with non-relativistic late-time neutrinos absorbed into $\Omega_m$):
 
-$$\phi'(N) = \frac{9}{2}H(N)\left(\Omega_m + \frac{4}{3}\Omega_r\right) > 0, \qquad V(\phi) = \frac{1}{3}\phi^2 - \left(\rho_m + \rho_r\right) = 3H^2\Omega_{\mathrm{DE}} + \frac{1}{3}\psi^2 - 2H\psi, \tag{9}$$
+$$\phi'(N) = \frac{9}{2}H(N)\left(\Omega_m + \frac{4}{3}\Omega_r\right) > 0, \qquad V(\phi) = \frac{1}{3}\phi^2 - \left(\rho_m + \rho_r\right) = 3H^2\Omega_{\mathrm{DE}} + \frac{1}{3}\psi^2 - 2H\psi, \qquad \text{(9)}$$
 
 where we introduce the regular residual $\psi(N) \equiv \phi(N) + 3H(N)$ (our sign convention $\phi = -3H + \psi$, $\dot{\phi} > 0$, relates to Ref. [1] by the trivial replacement $\phi \to -\phi$; in $\Lambda\text{CDM}$, $\psi \equiv 0$ and $V \equiv 3H^2\Omega_\Lambda = \Lambda$ identically). The potential derivatives are given exactly by
 
-$$V_{,\phi} = \frac{2}{3}\psi = \frac{2}{3}\left(\phi + 3H\right), \qquad V_{,\phi\phi} = \frac{2}{3}\left[1 + \frac{2\xi}{3\left(\Omega_m + \frac{4}{3}\Omega_r\right)}\right] = -\frac{2}{3}\thinspace\frac{(1 + w_{\mathrm{DE}})\thinspace\Omega_{\mathrm{DE}}}{\Omega_m + \frac{4}{3}\Omega_r}, \qquad \xi \equiv \frac{d\ln H}{d\ln a}. \tag{9b}$$
+$$V_{,\phi} = \frac{2}{3}\psi = \frac{2}{3}\left(\phi + 3H\right), \qquad V_{,\phi\phi} = \frac{2}{3}\left[1 + \frac{2\xi}{3\left(\Omega_m + \frac{4}{3}\Omega_r\right)}\right] = -\frac{2}{3}\thinspace\frac{(1 + w_{\mathrm{DE}})\thinspace\Omega_{\mathrm{DE}}}{\Omega_m + \frac{4}{3}\Omega_r}, \qquad \xi \equiv \frac{d\ln H}{d\ln a}. \qquad \text{(9b)}$$
 
 In `VCDM-M2`, the monotonicity condition $\phi'(N) > 0$ holds everywhere, guaranteeing a single-valued $V(\phi)$, while the phantom-crossing point $z_\times = 0.541\text{–}0.542$ ($w_{\mathrm{DE}} = -1$) corresponds by the second equality in (9b) exactly to a smooth inflection point $V_{,\phi\phi}(\phi_\times) = 0$ (even with radiation included), free of singularities.
 
 In linear scalar perturbation theory in conformal Newtonian gauge without matter anisotropic stress ($\pi_m = 0$), VCDM introduces no extra gravitational slip beyond GR ($\Phi = \Psi$, $\eta \equiv \Psi/\Phi = 1$, and lensing function $\Sigma \equiv 1$). The sole difference between exact VCDM perturbation equations and GR is a "shadow" (instantaneous, non-propagating) modification of the effective gravitational coupling in the Poisson–Einstein equation, which in the late-time dust regime ($\Omega_r \ll \Omega_m$) takes the form
 
-$$\mu_g(K, a) \equiv \frac{G_{\mathrm{eff}}(k, a)}{G_N} = \frac{K^2 - 3\thinspace\xi(a)}{K^2 + \frac{9}{2}\Omega_m(a)}, \qquad K \equiv \frac{k}{aH}. \tag{10}$$
+$$\mu_g(K, a) \equiv \frac{G_{\mathrm{eff}}(k, a)}{G_N} = \frac{K^2 - 3\thinspace\xi(a)}{K^2 + \frac{9}{2}\Omega_m(a)}, \qquad K \equiv \frac{k}{aH}. \qquad \text{(10)}$$
 
 Equation (4) directly implies the algebraic identity $-\xi(a) = \frac{V_{\ast}}{c^3}H^3\Omega_{\mathrm{DE}} > 0$ for any $\Omega_{\mathrm{DE}} > 0$: this analytically guarantees $\dot{H} < 0$ (no super-acceleration and no Big Rip singularity) and strict positivity $\mu_g(K, a) > 0$ at all scales and epochs. A distinctive feature of Eq. (10) is an **exact sign flip of $\mu_g - 1$ at the $w_{\mathrm{DE}} = -1$ crossing**:
 * for $z < z_\times$ ($w_{\mathrm{DE}} > -1$): $\mu_g > 1$ (up to $+15.9$% at horizon scale $K = 1$ at $z = 0$);
@@ -230,7 +230,7 @@ Summary results of the 9-model tournament are presented in Tables 1–3 and Figu
 3. **Why $\Delta\chi^2_{\mathrm{best}}$ closely matches 2-parameter CPL.** On Set II, `VCDM-M2` attains $\Delta\chi^2_{\mathrm{best}} = -13.15$ vs. $-12.83$ for CPL for two straightforward reasons: first, `VCDM-M2` is **not nested** inside the linear-in-$a$ CPL family (its nonlinear curvature $w(z) \to -3/2$ cannot be reproduced by a straight line $w_0 + w_a(1-a)$); second, the raw $\chi^2$ minimum in an MCMC chain carries finite sampling scatter $\sim 0.3\text{–}0.8$ due to nuisance calibration priors (`A_act`, `SPT`). At the global MAP point ($\arg\min(-\ln P)$), all six phantom-crossing models cluster inside the narrow band $[-12.33, -12.49]$ (spread $< 0.16$), confirming equal goodness of fit while saving $1\text{–}2$ parameters.
 4. **Parameter stability and invariance of $V_{\ast}$.** Unlike CPL and BA, which drift into a degenerate tail without supernovae ($H_0 = 64.0 \pm 2.0$, $\Omega_m = 0.348 \pm 0.022$), `VCDM-M2` preserves tight, stable parameters on both datasets ($H_0 = 67.20 \pm 0.23$ vs. $67.34 \pm 0.21$, $\Omega_m = 0.3138 \pm 0.0034$ vs. $0.3130 \pm 0.0032$), and the inferred constant $V_{\ast}$ agrees to $0.18\sigma$:
 
-   $$V_{\ast} = (5.374 \pm 0.105) \times 10^{182}\thinspace\ell_P^3 \quad (\text{Set I}), \qquad V_{\ast} = (5.347 \pm 0.109) \times 10^{182}\thinspace\ell_P^3 \quad (\text{Set II}), \tag{11}$$
+   $$V_{\ast} = (5.374 \pm 0.105) \times 10^{182}\thinspace\ell_P^3 \quad (\text{Set I}), \qquad V_{\ast} = (5.347 \pm 0.109) \times 10^{182}\thinspace\ell_P^3 \quad (\text{Set II}), \qquad \text{(11)}$$
 
    corresponding to $V_{\ast}^{(\Lambda)} = 1.120\text{–}1.126 \times 10^{183}\thinspace\ell_P^3$ (characteristic radius $R_{\ast}^{(\Lambda)} = 11.01\text{–}11.02\thinspace\text{Gly}$) and $V_{\mathrm{buf}} = 4.479\text{–}4.502 \times 10^{183}\thinspace\ell_P^3$ ($R_{\mathrm{buf}} = 17.47\text{–}17.50\thinspace\text{Gly}$).
 
@@ -298,18 +298,18 @@ From this viewpoint, three constant algebraic reformulations of the `VCDM-M2` eq
 
 1. **4D-volume growth ceiling ($K_4 = c V_{\ast}$):** rewritten in terms of the horizon radius, Eq. (4) takes the form
 
-   $$R_H^3\thinspace\dot{R}_H = c V_{\ast}\thinspace\Omega_{\mathrm{DE}}(t) \le K_4 \equiv c V_{\ast} \quad [\text{m}^4/\text{s}], \tag{12}$$
+   $$R_H^3\thinspace\dot{R}_H = c V_{\ast}\thinspace\Omega_{\mathrm{DE}}(t) \le K_4 \equiv c V_{\ast} \quad [\text{m}^4/\text{s}], \qquad \text{(12)}$$
 
    fixing the vacuum-limit growth rate of 4D volume to $\frac{d(R_H^4)}{dt} = 4 K_4 = \mathrm{const}$ (in the spirit of holographic complexity–volume duality [42] and fourth-order transport laws $R^3\dot{R} = K_4$).
 2. **Parabolic diffusion in horizon-entropy space ($D_S = 4\pi^2 c V_{\ast}/\ell_P^4$):** Eq. (6) is equivalent to $\frac{d(S_H^2)}{dt} = D_S$ ($\dot{S}_H \propto 1/S_H$ in the vacuum limit), where $D_S$ acts as an intensive permeability parameter of spacetime without requiring $V_{\ast}$ to correspond to any localized geometric object in the early Universe.
 3. **Present-epoch horizon relaxation scale ($\tau_{\ast}$):** factoring the buffer volume $V_{\mathrm{buf}} = 4 V_{\ast}^{(\Lambda)}$ by the surface area of today's Hubble horizon $A_{H0} = 4\pi R_{H0}^2 = 4 S_{H0}\ell_P^2$ ($S_{H0} = 2.27 \times 10^{122}$) yields a strictly dimensionally consistent present-epoch projection:
 
-   $$V_{\mathrm{buf}} = A_{H0}\cdot c\tau_{\ast} \quad \Longleftrightarrow \quad V_{\ast}^{(\Lambda)} = \frac{A_{H0}}{4}\cdot c\tau_{\ast} = \left(S_{H0}\thinspace\ell_P^2\right) c\tau_{\ast}, \qquad \tau_{\ast} \approx 8.43\thinspace\text{Gyr}, \qquad H_0\tau_{\ast} \approx 0.581, \tag{13}$$
+   $$V_{\mathrm{buf}} = A_{H0}\cdot c\tau_{\ast} \quad \Longleftrightarrow \quad V_{\ast}^{(\Lambda)} = \frac{A_{H0}}{4}\cdot c\tau_{\ast} = \left(S_{H0}\thinspace\ell_P^2\right) c\tau_{\ast}, \qquad \tau_{\ast} \approx 8.43\thinspace\text{Gyr}, \qquad H_0\tau_{\ast} \approx 0.581, \qquad \text{(13)}$$
 
    matching the order of magnitude of the Hubble relaxation timescale in causal Israel–Stewart bulk-viscous cosmology ($H_0\tau \sim \mathcal{O}(1)$ [43]).
 4. **Energy balance of a single Hubble tick:** introducing the Gibbons–Hawking temperature $k_B T_H = \frac{\hbar H}{2\pi}$ and entropy-flux power $P_H = k_B T_H \dot{S}_H$, Eq. (3) rewrites as
 
-   $$\rho_{\mathrm{DE}} c^2 = \frac{P_H \cdot t_H}{V_{\mathrm{buf}}}, \qquad t_H \equiv \frac{1}{H}, \qquad V_{\mathrm{buf}} = \frac{8\pi}{3} V_{\ast} \approx 4.48 \times 10^{183}\thinspace\ell_P^3, \tag{14}$$
+   $$\rho_{\mathrm{DE}} c^2 = \frac{P_H \cdot t_H}{V_{\mathrm{buf}}}, \qquad t_H \equiv \frac{1}{H}, \qquad V_{\mathrm{buf}} = \frac{8\pi}{3} V_{\ast} \approx 4.48 \times 10^{183}\thinspace\ell_P^3, \qquad \text{(14)}$$
 
    linking dark-energy density to the entropy-generation energy over one Hubble tick $t_H$ distributed across the effective buffer volume $V_{\mathrm{buf}}$.
 
