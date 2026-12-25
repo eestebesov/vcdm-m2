@@ -18,7 +18,7 @@ and weak-lensing measurements:
 USAGE:
   python run_vcdm_rubicon3_growth_en.py --selftest
   python run_vcdm_rubicon3_growth_en.py --mode standalone --benchmark both
-  python run_vcdm_rubicon3_growth_en.py --mode camb-lensing --benchmark both --packages E:\test\packages
+  python run_vcdm_rubicon3_growth_en.py --mode camb-lensing --benchmark both --packages ./packages
 """
 
 from __future__ import annotations
@@ -983,7 +983,7 @@ def main() -> None:
                         help="standalone (~3 s) or camb-lensing (CAMB f*sigma_8 + C_L^{phiphi} + PR4/ACT DR6 Lensing)")
     parser.add_argument("--benchmark", choices=["pactspt_desdovekie", "camspec_none", "both"], default="both",
                         help="Benchmark reference point")
-    parser.add_argument("--packages", default=r"E:\test\packages", help="Path to Cobaya packages directory")
+    parser.add_argument("--packages", default="./packages", help="Path to Cobaya packages directory")
     parser.add_argument("--out-dir", default="reports_rubicon3", help="Output directory")
     args = parser.parse_args()
 

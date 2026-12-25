@@ -17,7 +17,7 @@ along 5 independent axes:
 
 USAGE:
   python run_vcdm_torture_test_en.py --selftest
-  python run_vcdm_torture_test_en.py --threads 1 --packages E:\test\packages
+  python run_vcdm_torture_test_en.py --threads 1 --packages ./packages
 """
 
 from __future__ import annotations
@@ -1283,7 +1283,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="5-strike C++17 stress test for VCDM-M2")
     parser.add_argument("--selftest", action="store_true", help="Run full 5-strike synthetic self-test")
     parser.add_argument("--export-cpp", action="store_true", help="Export vcdm_torture_engine.cpp and exit")
-    parser.add_argument("--packages", default=r"E:\test\packages", help="Path to Cobaya packages directory")
+    parser.add_argument("--packages", default="./packages", help="Path to Cobaya packages directory")
     parser.add_argument("--sn-list", default="none,pantheonplus,desdovekie,desy5,union3",
                         help="Comma-separated SN catalogs for Strikes 1 and 5")
     parser.add_argument("--primary-sn", default="desdovekie",

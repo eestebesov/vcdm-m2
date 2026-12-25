@@ -17,7 +17,7 @@ Audits the ultra-large-scale prediction of the instantaneous VCDM shadow mode
 USAGE:
   python run_vcdm_rubicon2_isw_en.py --selftest
   python run_vcdm_rubicon2_isw_en.py --mode standalone --benchmark both
-  python run_vcdm_rubicon2_isw_en.py --mode camb-lowl --benchmark both --packages E:\test\packages
+  python run_vcdm_rubicon2_isw_en.py --mode camb-lowl --benchmark both --packages ./packages
 """
 
 from __future__ import annotations
@@ -1143,7 +1143,7 @@ def main() -> None:
                         help="standalone (no CAMB) or camb-lowl (CAMB + raw planck_2018_lowl.TT)")
     parser.add_argument("--benchmark", choices=["pactspt_desdovekie", "camspec_none", "both"], default="both",
                         help="Benchmark reference point to audit")
-    parser.add_argument("--packages", default=r"E:\test\packages", help="Path to Cobaya packages directory (for --mode camb-lowl)")
+    parser.add_argument("--packages", default="./packages", help="Path to Cobaya packages directory (for --mode camb-lowl)")
     parser.add_argument("--nk", type=int, default=160, help="Number of k-modes for line-of-sight integration")
     parser.add_argument("--out-dir", default="reports_rubicon2", help="Output directory for reports and dashboards")
     args = parser.parse_args()

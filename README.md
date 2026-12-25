@@ -96,11 +96,13 @@ vcdm-m2/
 
 ### Requirements
 * `python >= 3.10` (verified on Python 3.14 / NumPy 2.x), `numpy`, `scipy`, `matplotlib`
-* `cobaya >= 3.6`, `camb` (plus official Planck PR4 `CamSpec`/`LoLLiPoP`/`PR4Lensing`, `ACT DR6`, `SPT-3G D1`/`candl`, `DESI DR2`, and SN Ia likelihood data installed via `cobaya-install`)
-* A C++17 compiler (`g++` or `clang++`) for `run_vcdm_torture_test_en.py`
+* `cobaya >= 3.6`, `camb` (plus official Planck PR4 `CamSpec`/`LoLLiPoP`/`PR4Lensing`, `ACT DR6`, `SPT-3G D1`/`candl`, `DESI DR2`, and SN Ia likelihoods)
+* A C++17 compiler (`g++`, `clang++`, or MSVC `cl`) for `run_vcdm_torture_test_en.py`
 
-### Running Automated Self-Tests
-Each script includes a built-in `--selftest` mode that checks analytical limits, ODE convergence, and baseline $\Lambda\mathrm{CDM}$ recovery before launching full MCMC runs:
+All commands below are run from the repository root (`vcdm-m2/`). Pass `--help` to any script to inspect all available flags (`--models`, `--r-stop`, `--max-samples`, `--strikes`, `--sn-list`, `--chains-dir`, `--out-dir`).
+
+### 1. Fast Verification (No Likelihood Downloads Required)
+Each script includes a built-in `--selftest` mode that checks analytical limits, ODE convergence, and baseline $\Lambda\mathrm{CDM}$ recovery:
 
 ```bash
 python code/run_vcdm_m2_full_benchmark_en.py --selftest
