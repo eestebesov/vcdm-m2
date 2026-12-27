@@ -1034,8 +1034,10 @@ def _plot_torture_dashboard(png_path: Path, primary_sn: str, results: Dict[str, 
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
+    sn_disp = {"none": "No SN (CMB+BAO)", "pantheonplus": "Pantheon+", "desdovekie": "DES-Dovekie", "desy5": "DESY5", "union3": "Union3"}
+    primary_disp = sn_disp.get(primary_sn, primary_sn)
     fig, axes = plt.subplots(2, 3, figsize=(17.5, 10.2), dpi=200)
-    fig.suptitle(rf"5-Strike Stress Test for VCDM-M2 ($q=4,\; m=1,\; f_{{\mathrm{{dyn}}}}=1$) — Primary Catalog: {primary_sn}",
+    fig.suptitle(rf"Five-Part Background Robustness Test for VCDM-M2 ($q=4,\; m=1,\; f_{{\mathrm{{dyn}}}}=1$) — Primary Catalog: {primary_disp}",
                  fontsize=13, fontweight="bold")
     st = results["strikes"]
 
@@ -1046,14 +1048,13 @@ def _plot_torture_dashboard(png_path: Path, primary_sn: str, results: Dict[str, 
         q_m = [st[1][k]["q_mean"] for k in names]
         q_s = [st[1][k]["q_std"] for k in names]
         ax.errorbar(q_m, y_pos, xerr=q_s, fmt="o", color="#1f4e79", ecolor="#2e86c1", capsize=4, lw=2.0, ms=7)
-        sn_disp = {"none": "No SN (CMB+BAO)", "pantheonplus": "Pantheon+", "desdovekie": "DES-Dovekie", "desy5": "DESY5", "union3": "Union3"}
         ax.axvline(4.0, color="#1e8449", ls="--", lw=1.8, label=r"$q = 4$ (VCDM-M2)")
         ax.axvline(3.0, color="#c0392b", ls=":", lw=1.3, label=r"$q = 3$")
         ax.axvline(5.0, color="#8e44ad", ls=":", lw=1.3, label=r"$q = 5$")
         ax.set_yticks(y_pos)
         ax.set_yticklabels([sn_disp.get(n, n) for n in names], fontsize=9.2)
         ax.set_xlabel(r"Dimension exponent $q$ (mean $\pm 1\sigma$)")
-        ax.set_title(r"Strike 1: Stability of $q$ Across 5 SN Catalogs")
+        ax.set_title(r"Test 1: Stability of $q$ Across 5 SN Catalogs")
         ax.grid(alpha=0.25)
         ax.legend(fontsize=8)
 
@@ -1069,7 +1070,7 @@ def _plot_torture_dashboard(png_path: Path, primary_sn: str, results: Dict[str, 
         ax.scatter([3.0], [1.0], color="#c0392b", s=65, marker="x", zorder=6, label="(3, 1)")
         ax.set_xlabel(r"Dimension exponent $q$")
         ax.set_ylabel(r"Horizon-rate exponent $m$")
-        ax.set_title(rf"Strike 2: 2D $(q, m)$ Degeneracy Ridge ($\rho = {st[2]['corr_qm']:+.2f}$)")
+        ax.set_title(rf"Test 2: 2D $(q, m)$ Degeneracy Ridge ($\rho = {st[2]['corr_qm']:+.2f}$)")
         ax.grid(alpha=0.25)
         ax.legend(fontsize=8, loc="upper left")
 
@@ -1083,9 +1084,9 @@ def _plot_torture_dashboard(png_path: Path, primary_sn: str, results: Dict[str, 
         ax.axhline(1.0, color="gray", ls=":", lw=1.0)
         ax.axhline(4.0, color="gray", ls="-.", lw=1.0)
         ax.set_ylim(-0.3, min(20.0, max(6.0, float(np.max(dc)) * 1.1)))
-        ax.set_xlabel(r"Dynamic VCDM-M2 fraction $f_{\mathrm{dyn}}$ ($\Lambda_0 = 1 - f_{\mathrm{dyn}}$)")
+        ax.set_xlabel(r"Dynamic VCDM-M2 fraction $f_{\mathrm{dyn}}$ ($\Omega_{\Lambda 0}/\Omega_{\mathrm{DE},0} = 1 - f_{\mathrm{dyn}}$)")
         ax.set_ylabel(r"$\Delta\chi^2 = \chi^2(f_{\mathrm{dyn}}) - \chi^2_{\min}$")
-        ax.set_title(rf"Strike 3: Bare $\Lambda_0$ Test ($f_{{\mathrm{{dyn}}}} = {st[3]['f_mean']:.2f} \pm {st[3]['f_std']:.2f}$)")
+        ax.set_title(rf"Test 3: Bare $\Lambda_0$ Test ($f_{{\mathrm{{dyn}}}} = {st[3]['f_mean']:.3f} \pm {st[3]['f_std']:.3f}$)")
         ax.grid(alpha=0.25)
         ax.legend(fontsize=8)
 
@@ -1103,7 +1104,7 @@ def _plot_torture_dashboard(png_path: Path, primary_sn: str, results: Dict[str, 
         ax.set_ylim(max(2.5, min(qm_j) - 0.4), max(qm_j) + 0.4)
         ax.set_xlabel(r"Dropped DESI DR2 bin $z_{\mathrm{eff}}$")
         ax.set_ylabel(r"$q_{\mathrm{MAP}}$ after dropping bin")
-        ax.set_title("Strike 4: DESI DR2 Jackknife (Leave-One-Bin-Out)")
+        ax.set_title("Test 4: DESI DR2 Jackknife (Leave-One-Bin-Out)")
         ax.grid(alpha=0.25, axis="y")
         ax.legend(fontsize=8)
 
@@ -1112,14 +1113,14 @@ def _plot_torture_dashboard(png_path: Path, primary_sn: str, results: Dict[str, 
         r5 = st[5]["by_sn"][primary_sn]
         qg = r5["q_prof_grid"]
         dc5 = r5["prof_chi2"] - float(np.min(r5["prof_chi2"]))
-        ax.plot(qg, dc5, color="#8e44ad", lw=2.3, label=f"NO-CMB (DESI+{primary_sn}+BBN)")
+        ax.plot(qg, dc5, color="#8e44ad", lw=2.3, label=f"NO-CMB (DESI+{primary_disp}+BBN)")
         ax.axvline(4.0, color="#1e8449", ls="--", lw=1.6, label=r"$q = 4.0$")
         ax.axhline(1.0, color="gray", ls=":", lw=1.0)
         ax.axhline(4.0, color="gray", ls="-.", lw=1.0)
         ax.set_ylim(-0.3, min(18.0, max(6.0, float(np.percentile(dc5, 85)))))
         ax.set_xlabel(r"Dimension exponent $q$")
         ax.set_ylabel(r"$\Delta\chi^2$ (no Planck CMB)")
-        ax.set_title(rf"Strike 5: Late Universe Without CMB ($q = {r5['q_mean']:.2f} \pm {r5['q_std']:.2f}$)")
+        ax.set_title(rf"Test 5: Late Universe Without CMB ($q = {r5['q_mean']:.2f} \pm {r5['q_std']:.2f}$)")
         ax.grid(alpha=0.25)
         ax.legend(fontsize=8)
 
@@ -1143,7 +1144,7 @@ def _plot_torture_dashboard(png_path: Path, primary_sn: str, results: Dict[str, 
         ax.set_xticks(xp)
         ax.set_xticklabels(m_lbls, fontsize=8.5)
         ax.set_ylabel(r"$\Delta$BIC vs $\Lambda$CDM (lower = better)")
-        ax.set_title(rf"Strike 1b: $\Delta\mathrm{{BIC}}$ vs Strong Rivals ({primary_sn})")
+        ax.set_title(rf"Test 1b: $\Delta\mathrm{{BIC}}$ vs Strong Rivals ({primary_disp})")
         ax.grid(alpha=0.25, axis="y")
 
     plt.tight_layout(rect=[0, 0, 1, 0.94])

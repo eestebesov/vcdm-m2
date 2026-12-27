@@ -165,7 +165,7 @@ NSN_MAP = {
     "none": 0,
     "pantheonplus": 1590,
     "desy5": 1829,
-    "desdovekie": 1829,
+    "desdovekie": 1820,
     "union3": 22,
 }
 

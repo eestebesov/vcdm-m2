@@ -3,7 +3,7 @@
 [![Code License: MIT](https://img.shields.io/badge/Code%20License-MIT-blue.svg)](LICENSE)
 [![Figures & Docs: CC BY 4.0](https://img.shields.io/badge/Figures%20%26%20Docs-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0009--5030--1251-A6CE39.svg)](https://orcid.org/0009-0009-5030-1251)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25634981.svg)](https://doi.org/10.5281/zenodo.25634981)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25634980.svg)](https://doi.org/10.5281/zenodo.25634980)
 
 **`VCDM-M2`** is a strictly **parameter-free ($\Delta k = 0$)** dynamical dark energy model with independently conserved matter, radiation, and massive neutrinos ($\sum m_\nu = 0.06\,\mathrm{eV}$), in which the effective cosmological constant is proportional to the Hubble-horizon Bekenstein–Hawking entropy growth rate and is realized without ghosts in type-II minimally modified gravity (**VCDM**).
 
@@ -14,7 +14,7 @@ The single dimensional volume macro-constant $V_{\ast}$ is uniquely fixed by spa
 This repository contains the complete reproducible analysis pipeline (`Cobaya` + `CAMB`, C++17 robustness engine, exact VCDM perturbation/ISW and RSD/weak-lensing audits) and diagnostic figures supporting the study:
 
 > **E. Estebesov**, *Parameter-Free Dynamical Dark Energy from the Horizon Entropy Growth Rate: Bayesian Model Selection and Perturbation Audit in VCDM with Planck PR4, ACT DR6, SPT-3G D1, DESI DR2, and SN Ia* (2026).  
-> Archival code & data release: [DOI: 10.5281/zenodo.25634981](https://doi.org/10.5281/zenodo.25634981) · Author ORCID: [0009-0009-5030-1251](https://orcid.org/0009-0009-5030-1251).
+> Archival code & data release: [DOI: 10.5281/zenodo.25634980](https://doi.org/10.5281/zenodo.25634980) · Author ORCID: [0009-0009-5030-1251](https://orcid.org/0009-0009-5030-1251).
 
 ---
 
@@ -177,9 +177,9 @@ Use GitHub's **"Cite this repository"** button (powered by [`CITATION.cff`](CITA
   author       = {Estebesov, Elnur},
   title        = {{VCDM-M2: Parameter-Free Dynamical Dark Energy from the Horizon Entropy Growth Rate}},
   year         = {2026},
-  version      = {1.0.0},
+  version      = {1.0.1},
   publisher    = {Zenodo / GitHub},
-  doi          = {10.5281/zenodo.25634981},
+  doi          = {10.5281/zenodo.25634980},
   url          = {https://github.com/eestebesov/vcdm-m2}
 }
 ```

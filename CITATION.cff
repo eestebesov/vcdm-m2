@@ -2,16 +2,18 @@ cff-version: 1.2.0
 message: "If you use this code, numerical pipeline, or diagnostic figures in your research, please cite this repository."
 type: software
 title: "VCDM-M2: Parameter-Free Dynamical Dark Energy from the Horizon Entropy Growth Rate"
-version: "1.0.0"
-date-released: "2026-12-25"
+version: "1.0.1"
+date-released: "2026-12-27"
 authors:
   - family-names: "Estebesov"
     given-names: "Elnur"
     orcid: "https://orcid.org/0009-0009-5030-1251"
 repository-code: "https://github.com/eestebesov/vcdm-m2"
 url: "https://github.com/eestebesov/vcdm-m2"
-doi: "10.5281/zenodo.25634981"
-license: MIT
+doi: "10.5281/zenodo.25634980"
+license:
+  - MIT
+  - CC-BY-4.0
 keywords:
   - observational cosmology
   - dynamical dark energy
