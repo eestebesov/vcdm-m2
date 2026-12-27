@@ -181,7 +181,7 @@ Use GitHub's **"Cite this repository"** button (powered by [`CITATION.cff`](CITA
   version      = {1.0.2},
   publisher    = {Zenodo / GitHub},
   doi          = {10.5281/zenodo.25634980},
-  url          = {[https://github.com/eestebesov/vcdm-m2](https://github.com/eestebesov/vcdm-m2)}
+  url          = {https://github.com/eestebesov/vcdm-m2}
 }
 ```
 
