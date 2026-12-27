@@ -177,7 +177,7 @@ Use GitHub's **"Cite this repository"** button (powered by [`CITATION.cff`](CITA
   author       = {Estebesov, Elnur},
   title        = {{VCDM-M2: Parameter-Free Dynamical Dark Energy from the Horizon Entropy Growth Rate}},
   year         = {2026},
-  version      = {1.0.1},
+  version      = {1.0.2},
   publisher    = {Zenodo / GitHub},
   doi          = {10.5281/zenodo.25634980},
   url          = {https://github.com/eestebesov/vcdm-m2}
