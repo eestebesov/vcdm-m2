@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this code, model, or accompanying papers in your research, please cite this repository."
+message: "If you use this code, numerical pipeline, or diagnostic figures in your research, please cite this repository."
 type: software
 title: "VCDM-M2: Parameter-Free Dynamical Dark Energy from the Horizon Entropy Growth Rate"
 version: "1.0.0"
@@ -15,18 +15,26 @@ license: MIT
 keywords:
   - observational cosmology
   - dynamical dark energy
+  - parameter-free dark energy
+  - phantom crossing
   - VCDM
   - minimally modified gravity
   - horizon thermodynamics
+  - Barrow intermediate expansion
   - Bayesian model selection
   - DESI DR2
   - Planck PR4
+  - ACT DR6
+  - SPT-3G D1
+  - DES-Dovekie
+  - DES Y6
   - Cobaya
   - CAMB
 abstract: >-
-  Reproducible Cobaya/CAMB MCMC pipeline, C++17 stress-test engine, linear perturbation audit,
-  technical paper, and conceptual companion essay for VCDM-M2: a strictly parameter-free (Δk = 0)
-  dynamical dark energy model in which the effective cosmological constant is proportional to the
-  Hubble-horizon Bekenstein-Hawking entropy growth rate, realized ghost-free within type-II
-  minimally modified gravity (VCDM). Source code is licensed under MIT; manuscripts and figures
-  (paper/, treatise/, figures/) are licensed under CC BY 4.0.
+  Reproducible Cobaya/CAMB MCMC pipeline, C++17 five-part background robustness engine,
+  exact VCDM vs. PPF linear perturbation and ISW audit, and structure-growth/weak-lensing
+  audit for VCDM-M2: a strictly parameter-free (Δk = 0) dynamical dark energy model in
+  which the effective cosmological constant is proportional to the Hubble-horizon
+  Bekenstein-Hawking entropy growth rate, realized without ghosts in type-II minimally
+  modified gravity (VCDM). Source code (code/) is licensed under MIT; diagnostic figures
+  and documentation (figures/, README.md) are licensed under CC BY 4.0.
