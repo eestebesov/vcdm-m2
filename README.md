@@ -15,6 +15,7 @@ This repository contains the complete reproducible analysis pipeline (`Cobaya` +
 
 > **E. Estebesov**, *Parameter-Free Dynamical Dark Energy from the Horizon Entropy Growth Rate: Bayesian Model Selection and Perturbation Audit in VCDM with Planck PR4, ACT DR6, SPT-3G D1, DESI DR2, and SN Ia* (2026).  
 > Archival code & data release: [DOI: 10.5281/zenodo.25634980](https://doi.org/10.5281/zenodo.25634980) · Author ORCID: [0009-0009-5030-1251](https://orcid.org/0009-0009-5030-1251).
+> Full HTML & PDF showcase: [research.junctus.net/vcdm-m2](https://research.junctus.net/vcdm-m2/) ([direct PDF](https://research.junctus.net/vcdm-m2/vcdm-m2.pdf))
 
 ---
 
