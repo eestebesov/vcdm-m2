@@ -199,7 +199,7 @@ python code/run_vcdm_m2_mnu_test_en.py --cmb pactspt --sn desdovekie --profile -
 
 ## AI Use Disclosure
 
-During manuscript and repository preparation (December 2026), Google Gemini (Gemini 3 Pro with Deep Research) was used as a technical assistant for symbolic algebra cross-checking, non-algorithmic numerical pipeline refactoring, and bibliographic verification. All prompts, physical hypotheses, numerical executions, and edits were directed by the author; refactored scripts were verified for numerical equivalence against direct code execution, every symbolic derivation and numerical result was independently checked, and the author takes full responsibility for all code and content. Independent verification and a `CLASS-VCDM` cross-check are warmly welcomed.
+AI Use Disclosure. During this study (December 2026), Google Gemini was used extensively as a technical and editorial assistant for code development and debugging (Python and C++17 analysis pipelines and plotting scripts), symbolic algebra cross-checking, bibliographic verification, and English-language manuscript drafting and LaTeX formatting. All research goals, physical hypotheses, model choices, falsification tests, and editorial decisions were directed by the author. All numerical computations, profile-likelihood scans, and MCMC runs on observational datasets were executed locally by the author; all scripts were verified through built-in self-tests and direct numerical cross-checks against CAMB and Cobaya, cited literature was checked against primary sources, and the author takes full responsibility for all code, calculations, and text in this work. Independent verification and a CLASS-VCDM cross-check are warmly welcomed.
 
 ---
 
