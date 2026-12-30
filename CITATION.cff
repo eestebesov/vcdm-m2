@@ -1,15 +1,15 @@
 cff-version: 1.2.0
-message: "If you use this code, numerical pipeline, or diagnostic figures in your research, please cite this repository."
+message: "If you use this code, numerical pipeline, summary reports, or diagnostic figures in your research, please cite this repository."
 type: software
 title: "VCDM-M2: Parameter-Free Dynamical Dark Energy from the Horizon Entropy Growth Rate"
-version: "1.0.2"
-date-released: "2026-12-27"
+version: "1.0.3"
+date-released: "2026-12-30"
 authors:
   - family-names: "Estebesov"
     given-names: "Elnur"
     orcid: "https://orcid.org/0009-0009-5030-1251"
 repository-code: "https://github.com/eestebesov/vcdm-m2"
-url: "https://github.com/eestebesov/vcdm-m2"
+url: "https://research.junctus.net/vcdm-m2/"
 doi: "10.5281/zenodo.25634980"
 license: MIT
 keywords:
@@ -22,19 +22,23 @@ keywords:
   - horizon thermodynamics
   - Barrow intermediate expansion
   - Bayesian model selection
+  - neutrino mass
   - DESI DR2
   - Planck PR4
   - ACT DR6
   - SPT-3G D1
+  - Pantheon+
   - DES-Dovekie
   - DES Y6
   - Cobaya
   - CAMB
 abstract: >-
   Reproducible Cobaya/CAMB MCMC pipeline, C++17 five-part background robustness engine,
-  exact VCDM vs. PPF linear perturbation and ISW audit, and structure-growth/weak-lensing
-  audit for VCDM-M2: a strictly parameter-free (Δk = 0) dynamical dark energy model in
-  which the effective cosmological constant is proportional to the Hubble-horizon
-  Bekenstein-Hawking entropy growth rate, realized without ghosts in type-II minimally
-  modified gravity (VCDM). Source code (code/) is licensed under MIT; diagnostic figures
-  and documentation (figures/, README.md) are licensed under CC BY 4.0.
+  exact VCDM vs. PPF linear perturbation and ISW audit, structure-growth/weak-lensing
+  audit, targeted free neutrino mass sum robustness check, numerical summary reports,
+  and diagnostic figures for VCDM-M2: a strictly parameter-free (Δk = 0) dynamical dark
+  energy model in which the effective cosmological constant is proportional to the
+  Hubble-horizon Bekenstein-Hawking entropy growth rate, realized without ghosts in
+  type-II minimally modified gravity (VCDM). Source code (code/) is licensed under MIT;
+  diagnostic figures, summary reports, and documentation (figures/, reports/, README.md)
+  are licensed under CC BY 4.0.

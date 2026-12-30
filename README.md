@@ -1,20 +1,20 @@
 # VCDM-M2: Parameter-Free Dynamical Dark Energy from the Horizon Entropy Growth Rate
 
 [![Code License: MIT](https://img.shields.io/badge/Code%20License-MIT-blue.svg)](LICENSE)
-[![Figures & Docs: CC BY 4.0](https://img.shields.io/badge/Figures%20%26%20Docs-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
+[![Figures, Reports & Docs: CC BY 4.0](https://img.shields.io/badge/Figures%2C%20Reports%20%26%20Docs-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0009--5030--1251-A6CE39.svg)](https://orcid.org/0009-0009-5030-1251)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25634980.svg)](https://doi.org/10.5281/zenodo.25634980)
 
-**`VCDM-M2`** is a strictly **parameter-free ($\Delta k = 0$)** dynamical dark energy model with independently conserved matter, radiation, and massive neutrinos ($\sum m_\nu = 0.06~\mathrm{eV}$), in which the effective cosmological constant is proportional to the Hubble-horizon Bekenstein–Hawking entropy growth rate and is realized without ghosts in type-II minimally modified gravity (**VCDM**).
+**`VCDM-M2`** is a strictly **parameter-free ($\Delta k = 0$)** dynamical dark energy model with independently conserved matter, radiation, and massive neutrinos (fixed at $\sum m_\nu = 0.06~\mathrm{eV}$ in the primary 9-model benchmark and tested with free $\sum m_\nu \ge 0$ in the targeted robustness check), in which the effective cosmological constant is proportional to the Hubble-horizon Bekenstein–Hawking entropy growth rate and is realized without ghosts in type-II minimally modified gravity (**VCDM**).
 
 $$H^2 + \frac{c^3}{V_{\ast}} \frac{\dot{H}}{H^3} = \frac{8\pi G}{3}\left(\rho_m + \rho_r\right) \quad \Longleftrightarrow \quad \Lambda_{\mathrm{eff}}(t) = \frac{\ell_P^2}{c V_{\ast}^{(\Lambda)}} \frac{dS_H}{dt}, \qquad V_{\ast}^{(\Lambda)} = \frac{2\pi}{3} V_{\ast}$$
 
 The single dimensional volume macro-constant $V_{\ast}$ is uniquely fixed by spatial flatness ($\Omega_{m,0} + \Omega_{r,0} + \Omega_{\mathrm{DE},0} = 1$), exactly like $\Lambda_0$ in flat $\Lambda\mathrm{CDM}$, leaving **zero extra shape parameters**.
 
-This repository contains the complete reproducible analysis pipeline (`Cobaya` + `CAMB`, C++17 robustness engine, exact VCDM perturbation/ISW and RSD/weak-lensing audits) and diagnostic figures supporting the study:
+This repository contains the complete reproducible analysis pipeline (`Cobaya` + `CAMB`, C++17 robustness engine, exact VCDM perturbation/ISW, RSD/weak-lensing, and free-$\sum m_\nu$ audits), full numerical summary reports (`reports/`), and diagnostic figures (`figures/`) supporting the study:
 
 > **E. Estebesov**, *Parameter-Free Dynamical Dark Energy from the Horizon Entropy Growth Rate: Bayesian Model Selection and Perturbation Audit in VCDM with Planck PR4, ACT DR6, SPT-3G D1, DESI DR2, and SN Ia* (2026).  
-> Archival code & data release: [DOI: 10.5281/zenodo.25634980](https://doi.org/10.5281/zenodo.25634980) · Author ORCID: [0009-0009-5030-1251](https://orcid.org/0009-0009-5030-1251)  
+> Archival code & data release (Concept DOI, always resolves to latest version): [DOI: 10.5281/zenodo.25634980](https://doi.org/10.5281/zenodo.25634980) · Author ORCID: [0009-0009-5030-1251](https://orcid.org/0009-0009-5030-1251)  
 > Full HTML & PDF showcase: [research.junctus.net/vcdm-m2](https://research.junctus.net/vcdm-m2/) ([direct PDF](https://research.junctus.net/vcdm-m2/vcdm-m2.pdf))
 
 ---
@@ -32,7 +32,7 @@ Without any tunable dark-energy shape parameters, the modified Friedmann law aut
 
 ## 9-Model Bayesian Model Selection (`Cobaya + CAMB`, $\sum m_\nu = 0.06~\mathrm{eV}$)
 
-All nine models ($\Lambda\mathrm{CDM}$, `VCDM-M2`, `PEDE`, `wCDM`, `F42-VCDM`, `Mirage`, `CPL`, `BA`, `HoloEoS-VCDM`) are sampled under a uniform protocol ($R - 1 \le 0.027$, $N_{\mathrm{eff}} = 2495\text{–}5707$) on two independent raw likelihood suites. Bayesian evidences $\ln B_{M,\Lambda} = \ln Z_M - \ln Z_\Lambda$ are computed via Truncated Gaussian Reciprocal Importance Sampling (**TG-RIS**) and cross-checked with the Laplace approximation.
+All nine models ($\Lambda\mathrm{CDM}$, `VCDM-M2`, `PEDE`, `wCDM`, `F42-VCDM`, `Mirage`, `CPL`, `BA`, `HoloEoS-VCDM`) are sampled under a uniform protocol ($R - 1 \le 0.027$, $N_{\mathrm{eff}} = 2495\text{–}5707$; one massive neutrino eigenstate with $\sum m_\nu = 0.06~\mathrm{eV}$, `halofit_version = "mead"`) on **two distinct (partially overlapping) raw likelihood suites** (sharing `planck_2018_lowl.TT`, `planck_2020_lollipop.lowlE`, `planckpr4lensing.PlanckPR4Lensing`, and `bao.desi_dr2`). Bayesian evidences $\ln B_{M,\Lambda} = \ln Z_M - \ln Z_\Lambda$ are computed via Truncated Gaussian Reciprocal Importance Sampling (**TG-RIS**) and cross-checked with the Laplace approximation.
 
 ### Set I: Planck PR4 CamSpec + LoLLiPoP + PR4 Lensing + DESI DR2 (no SN Ia; $N_{\mathrm{data}} \approx 9960$, $\ln N = 9.21$)
 
@@ -56,28 +56,41 @@ All nine models ($\Lambda\mathrm{CDM}$, `VCDM-M2`, `PEDE`, `wCDM`, `F42-VCDM`, `
 | **VCDM-M2** | **0** | **$-13.15$** | **$-12.33$** | **$-13.15$** | **$-13.15$** | **$-11.52$** | **$+6.48 \pm 0.06$** | **$+6.40$** | **$86.24\%$** | **$67.34 \pm 0.21$** | **$0.3130 \pm 0.0032$** | **$0.8293 \pm 0.0075$** |
 | PEDE | 0 | $+66.07$ | $+65.60$ | $+66.07$ | $+66.07$ | $+63.80$ | $-32.97 \pm 0.05$ | $-32.89$ | $0.00\%$ | $71.74 \pm 0.28$ | $0.2799 \pm 0.0032$ | $0.8323 \pm 0.0066$ |
 | $w\mathrm{CDM}$ | 1 | $-0.46$ | $-0.34$ | $+1.54$ | $+7.37$ | $-0.22$ | $-3.35 \pm 0.07$ | $-3.30$ | $0.00\%$ | $67.85 \pm 0.52$ | $0.3059 \pm 0.0046$ | $0.8163 \pm 0.0068$ |
-| F42-VCDM | 1 | $-12.85$ | $-12.44$ | $-10.85$ | $-5.02$ | $-11.73$ | $+3.15 \pm 0.06$ | $+3.16$ | $3.09\%$ | $67.49 \pm 0.53$ | $0.3124 \pm 0.0049$ | $0.8323 \pm 0.0067$ |
+| F42-VCDM | 1 | $-12.85$ | $-12.44$ | $-10.85$ | $-5.03$ | $-11.73$ | $+3.15 \pm 0.06$ | $+3.16$ | $3.09\%$ | $67.49 \pm 0.53$ | $0.3124 \pm 0.0049$ | $0.8323 \pm 0.0067$ |
 | Mirage | 1 | $-12.78$ | $-12.49$ | $-10.78$ | $-4.95$ | $-11.83$ | $+4.31 \pm 0.06$ | $+4.25$ | $9.83\%$ | $67.50 \pm 0.33$ | $0.3117 \pm 0.0043$ | $0.8298 \pm 0.0077$ |
 | CPL | 2 | $-12.83$ | $-12.49$ | $-8.83$ | $+2.83$ | $-10.79$ | $+0.44 \pm 0.06$ | $+0.43$ | $0.20\%$ | $67.44 \pm 0.54$ | $0.3122 \pm 0.0052$ | $0.8297 \pm 0.0076$ |
 | BA | 2 | $-12.56$ | $-12.37$ | $-8.56$ | $+3.10$ | $-10.79$ | $-0.28 \pm 0.07$ | $-0.25$ | $0.10\%$ | $67.47 \pm 0.54$ | $0.3119 \pm 0.0051$ | $0.8292 \pm 0.0079$ |
 | HoloEoS | 2 | $-13.29$ | $-12.49$ | $-9.29$ | $+2.37$ | $-11.41$ | $+1.13 \pm 0.06$ | $+1.28$ | $0.41\%$ | $67.56 \pm 0.53$ | $0.3116 \pm 0.0051$ | $0.8312 \pm 0.0080$ |
 
-*Pairwise Bayes factors of `VCDM-M2`: vs. $\Lambda\mathrm{CDM}$ $+4.03 \pm 0.10$ ($56:1$) on Set I and $+6.48 \pm 0.06$ ($652:1$) on Set II; vs. Mirage $+1.99$ / $+2.17$; vs. F42-VCDM $+2.49$ / $+3.33$; vs. CPL and HoloEoS $+3.45\text{ to }+6.04$.*
+*Pairwise Bayes factors of `VCDM-M2`: vs. $\Lambda\mathrm{CDM}$ $+4.03 \pm 0.10$ ($56:1$) on Set I and $+6.48 \pm 0.06$ ($652:1$) on Set II; vs. Mirage $+1.99$ / $+2.17$; vs. F42-VCDM $+2.49$ / $+3.33$; vs. CPL and HoloEoS $+3.45\text{ to }+6.04$. Exact unrounded $\Delta\chi^2_{\mathrm{best}}(\mathrm{VCDM\text{-}M2}) = -8.285$ on Set I (reports use Python round-half-to-even `-8.28`). Full per-channel tables are archived in `reports/benchmark_report_*.txt`.*
 
 ---
 
 ## Robustness Tests & Linear Perturbation Audit
 
-* **Five-part background robustness test (`run_vcdm_torture_test_en.py`, C++17):**
+* **Five-part background robustness test (`code/run_vcdm_torture_test_en.py`, C++17; `reports/torture_report_desdovekie.txt`):**
   * Recovers the integer exponent $q = 4$ (at $m = 1$) within **$0.07\sigma\text{–}0.72\sigma$** across all five SN Ia catalogs with CMB (`none`, `Pantheon+`, `DES-Dovekie`, `DESY5`, `Union3`).
-  * Stable under a 7-bin DESI DR2 leave-one-bin-out jackknife ($\max|\Delta q| = 0.061$).
-  * Persists **without CMB** (DESI DR2 + SN Ia + BBN prior $\Omega_b h^2 = 0.02218 \pm 0.00055$): $q = 4.24 \pm 0.29$ ($0.81\sigma$) for DES-Dovekie, $0.08\sigma\text{–}0.81\sigma$ across all five catalogs.
-* **Exact VCDM vs. PPF perturbation & ISW audit (`run_vcdm_rubicon2_isw_en.py`):**
-  * Confirms convergence of the 3-ODE Fang–Hu–Lewis PPF system to exact VCDM ($\Gamma_{\mathrm{PPF}} \equiv 0$) as $c_s^2 \to \infty$ ($\max|\Phi_{\mathrm{PPF}} - \Phi_{\mathrm{EXACT}}| = 1.245 \times 10^{-6}$).
-  * Injecting the exact low-$\ell$ SW+ISW shift into `CAMB` shifts raw `planck_2018_lowl.TT` by $|\Delta\chi^2_{\mathrm{low}\ell}| \le 0.0010$.
-* **Structure growth & weak-lensing audit (`run_vcdm_rubicon3_growth_en.py`):**
+  * Stable under a 7-bin DESI DR2 leave-one-bin-out jackknife ($\max\vert{}\Delta q\vert{} = 0.061$).
+  * Persists **without CMB** (DESI DR2 + SN Ia + BBN prior $\Omega_b h^2 = 0.02218 \pm 0.00055$): $q = 4.24 \pm 0.29$ ($0.81\sigma$) for DES-Dovekie, $0.08\sigma\text{–}0.82\sigma$ across all five catalogs.
+* **Exact VCDM vs. PPF perturbation & ISW audit (`code/run_vcdm_rubicon2_isw_en.py`; `reports/rubicon2_report_*.txt`):**
+  * Confirms convergence of the 3-ODE Fang–Hu–Lewis PPF system to exact VCDM ($\Gamma_{\mathrm{PPF}} \equiv 0$) as $c_s^2 \to \infty$ ($\max\vert{}\Phi_{\mathrm{PPF}} - \Phi_{\mathrm{EXACT}}\vert{} = 1.245 \times 10^{-6}$).
+  * Injecting the exact low-$\ell$ SW+ISW shift into `CAMB` shifts raw `planck_2018_lowl.TT` by $\vert{}\Delta\chi^2_{\mathrm{low}\ell}\vert{} \le 0.0010$.
+* **Structure growth & weak-lensing audit (`code/run_vcdm_rubicon3_growth_en.py`; `reports/rubicon3_report_*.txt`):**
   * Consistent with 10 independent RSD $f\sigma_8(z)$ bins with exact Alcock–Paczynski correction ($\Delta\chi^2_{\mathrm{RSD}} = -0.33\text{ to }-0.37$; sub-horizon VCDM correction to $f\sigma_8$ at $k = 0.1~h/\mathrm{Mpc}$ is $\le 2.1 \times 10^{-7}$).
   * Intrinsic linear amplitude $\sigma_8(0) = 0.8079\text{–}0.8119$ is unchanged relative to $\Lambda\mathrm{CDM}$ ($0.8077\text{–}0.8130$); the shift in $S_8$ is purely geometric via $\Omega_m \approx 0.313$.
+* **Targeted free neutrino mass sum check (`code/run_vcdm_m2_mnu_test_en.py`; `reports/mnu_report_*.txt`):**
+  * Evaluates `VCDM-M2` ($\Delta k = 0$), flat $\Lambda\mathrm{CDM}$ ($\Delta k = 0$), and `CPL` ($\Delta k = +2$) with three degenerate massive neutrino species and free $\sum m_\nu \ge 0$ (profile likelihood on $\sum m_\nu \in [0.00, 0.22]~\mathrm{eV}$ across three suites + single-chain Bayesian MCMC with flat prior $\sum m_\nu \in [0.0, 0.60]~\mathrm{eV}$ on Set I and Set II).
+
+| Dataset (all with DESI DR2) | Profile $\Delta\chi^2$ (`M2` vs. $\Lambda\mathrm{CDM}_{\min}$) | Profile 95% CL (2s): $\Lambda\mathrm{CDM}$ / `VCDM-M2` / `CPL` | MCMC 95% CL: $\Lambda\mathrm{CDM}$ / `VCDM-M2` / `CPL` | $P(\sum m_\nu > 0.059~\mathrm{eV})$: $\Lambda\mathrm{CDM} \to \text{M2}$ |
+| :--- | :---: | :---: | :---: | :---: |
+| **Set I** (`camspec + none`) | **$-4.17$** | $0.066$ / **$0.139$** / $0.167~\mathrm{eV}$ | $<0.066$ / **$<0.125$** / $<0.176~\mathrm{eV}$ | $7.3\% \to \mathbf{44.5\%}$ |
+| **Set I + Pantheon+** (`camspec + pantheonplus`) | **$-7.28$** | $0.075$ / **$0.136$** / $0.118~\mathrm{eV}^\dagger$ | — *(profile only)* | — |
+| **Set II** (`pactspt + desdovekie`) | **$-9.36$** | $0.071$ / **$0.130$** / $0.143~\mathrm{eV}$ | $<0.078$ / **$<0.118$** / $<0.146~\mathrm{eV}$ | $12.7\% \to \mathbf{41.9\%}$ |
+
+*Methodological notes:*
+1. `run_vcdm_m2_mnu_test_en.py` follows the DESI DR2 massive-neutrino convention (`num_massive_neutrinos = 3`, `neutrino_hierarchy = "degenerate"`, `halofit_version = "mead2020"`), whereas the primary 9-model benchmark (`run_vcdm_m2_full_benchmark_en.py`) uses `num_massive_neutrinos = 1` at fixed $\sum m_\nu = 0.06~\mathrm{eV}$ and `halofit_version = "mead"`. Absolute $\chi^2$ baselines therefore differ slightly between the two pipelines while all within-pipeline model comparisons remain consistent.
+2. ${}^\dagger$On the 17-parameter `CPL` profile for `camspec + pantheonplus`, the point at $\sum m_\nu = 0.030~\mathrm{eV}$ reflects a local Py-BOBYQA optimum (`+1.90` bump visible in `figures/mnu_dashboard_camspec_pantheonplus.png`); `VCDM-M2` and $\Lambda\mathrm{CDM}$ curves are smooth throughout.
+3. On `figures/benchmark_dashboard_*.png` and `figures/rubicon3_dashboard_*.png`, the shaded KiDS-Legacy band `0.815 ± 0.018` is a symmetrized visualization of the official asymmetric constraint $S_8 = 0.815^{+0.016}_{-0.021}$ (Wright et al. 2025), which is used with its exact asymmetric uncertainties in `reports/rubicon3_report_*.txt` and plotted directly on `figures/mnu_dashboard_*.png`.
 
 ---
 
@@ -85,8 +98,8 @@ All nine models ($\Lambda\mathrm{CDM}$, `VCDM-M2`, `PEDE`, `wCDM`, `F42-VCDM`, `
 
 A parameter-free model cannot be re-tuned to absorb adverse data. The main documented vulnerabilities are:
 
-* **$H_0$ tension:** deepens relative to SH0ES ($73.04 \pm 1.04~\mathrm{km/s/Mpc}$) from $4.49\sigma\text{–}4.56\sigma$ ($\Lambda\mathrm{CDM}$) to **$5.37\sigma\text{–}5.48\sigma$** (shared by all late-time phantom-crossing models at fixed sound horizon $r_d$).
-* **DES Y6 (2026) weak lensing:** against $\Lambda\mathrm{CDM}$-calibrated DES Y6 $3\times 2\mathrm{pt}$ ($S_8 = 0.789 \pm 0.012$), tension is **$2.63\sigma\text{–}2.85\sigma$** under combined uncertainty ($\Delta\chi^2_{\mathrm{Y6}} = +3.84\text{ to }+4.61$; up to $+5.56\text{ to }+6.51$ / $3.11\sigma\text{–}3.36\sigma$ at fixed MAP), while retaining 1st place in $\Delta\mathrm{BIC}$ on both suites.
+* **$H_0$ tension:** deepens relative to SH0ES ($73.04 \pm 1.04~\mathrm{km/s/Mpc}$) from $4.49\sigma\text{–}4.56\sigma$ ($\Lambda\mathrm{CDM}$) to **$5.38\sigma\text{–}5.48\sigma$** (shared by all late-time phantom-crossing models at fixed sound horizon $r_d$; freeing $\sum m_\nu$ does not resolve this tension).
+* **DES Y6 (2026) weak lensing:** against $\Lambda\mathrm{CDM}$-calibrated DES Y6 $3\times 2\mathrm{pt}$ ($S_8 = 0.789 \pm 0.012$), tension is **$2.63\sigma\text{–}2.85\sigma$** under combined uncertainty ($\Delta\chi^2_{\mathrm{Y6}} = +3.83\text{ to }+4.61$; up to $+5.56\text{ to }+6.51$ / $3.11\sigma\text{–}3.36\sigma$ at fixed MAP), while retaining 1st place in $\Delta\mathrm{BIC}$ on both suites. Freeing $\sum m_\nu$ leaves $S_8 \approx 0.828\text{–}0.831$ moderately elevated.
 * **Background degeneracies:** current geometric data leave a degenerate ridge along $q - m \approx 3$ in $\Omega_{\mathrm{DE}}^{\mathrm{dyn}} \propto R_H^{q-1}(\dot{R}_H/c)^m$ ($\Delta\chi^2 = +0.62$ for $(5,2)$) and a flat plateau toward negative bare $\Lambda_0 < 0$ ($\Delta\chi^2 = +0.15$).
 * **Theoretical gaps:** the VCDM realization uses a preferred $1+3\mathrm{D}$ auxiliary-field foliation, and $V_{\ast} \approx 5.35 \times 10^{182}~\ell_P^3$ lacks a first-principles micro-derivation (analogous to $\Lambda_0$ in $\Lambda\mathrm{CDM}$).
 
@@ -100,12 +113,24 @@ A parameter-free model cannot be re-tuned to absorb adverse data. The main docum
 vcdm-m2/
 ├── README.md
 ├── LICENSE                                  # MIT License (source code)
-├── CITATION.cff                             # Citation metadata (CFF 1.2.0)
+├── CITATION.cff                             # Citation metadata (CFF 1.2.0, v1.0.3)
 ├── code/
 │   ├── run_vcdm_m2_full_benchmark_en.py     # v1.9.1-en: 9-model Cobaya/CAMB MCMC & TG-RIS/Laplace ln B
 │   ├── run_vcdm_torture_test_en.py          # v1.1.1-en: C++17 five-part background robustness test
 │   ├── run_vcdm_rubicon2_isw_en.py          # v1.3.1-en: Exact VCDM vs. PPF & ISW audit
-│   └── run_vcdm_rubicon3_growth_en.py       # v1.2.1-en: 10-bin RSD f*sigma_8(z), S_8 & DES Y6 budget
+│   ├── run_vcdm_rubicon3_growth_en.py       # v1.2.1-en: 10-bin RSD f*sigma_8(z), S_8 & DES Y6 budget
+│   └── run_vcdm_m2_mnu_test_en.py           # v1.2.0-en: Free neutrino mass sum profile & MCMC check
+├── reports/
+│   ├── benchmark_report_camspec_none.txt
+│   ├── benchmark_report_pactspt_desdovekie.txt
+│   ├── torture_report_desdovekie.txt
+│   ├── rubicon2_report_camspec_none.txt
+│   ├── rubicon2_report_pactspt_desdovekie.txt
+│   ├── rubicon3_report_camspec_none.txt
+│   ├── rubicon3_report_pactspt_desdovekie.txt
+│   ├── mnu_report_camspec_none.txt
+│   ├── mnu_report_camspec_pantheonplus.txt
+│   └── mnu_report_pactspt_desdovekie.txt
 └── figures/
     ├── benchmark_dashboard_camspec_none.png
     ├── benchmark_dashboard_pactspt_desdovekie.png
@@ -113,7 +138,10 @@ vcdm-m2/
     ├── rubicon2_dashboard_camspec_none.png
     ├── rubicon2_dashboard_pactspt_desdovekie.png
     ├── rubicon3_dashboard_camspec_none.png
-    └── rubicon3_dashboard_pactspt_desdovekie.png
+    ├── rubicon3_dashboard_pactspt_desdovekie.png
+    ├── mnu_dashboard_camspec_none.png
+    ├── mnu_dashboard_camspec_pantheonplus.png
+    └── mnu_dashboard_pactspt_desdovekie.png
 ```
 
 ---
@@ -122,7 +150,7 @@ vcdm-m2/
 
 ### Requirements
 * `python >= 3.10` (verified on Python 3.14 / NumPy 2.x), `numpy`, `scipy`, `matplotlib`
-* `cobaya >= 3.6`, `camb` (plus official Planck PR4 `CamSpec`/`LoLLiPoP`/`PR4Lensing`, `ACT DR6`, `SPT-3G D1`/`candl`, `DESI DR2`, and SN Ia likelihoods)
+* `cobaya >= 3.6`, `camb >= 2.0` (plus official Planck PR4 `CamSpec`/`LoLLiPoP`/`PR4Lensing`, `ACT DR6`, `SPT-3G D1`/`candl`, `DESI DR2`, and SN Ia likelihoods)
 * A C++17 compiler (`g++`, `clang++`, or MSVC `cl`) for `run_vcdm_torture_test_en.py`
 
 All commands below are run from the repository root (`vcdm-m2/`). Pass `--help` to any script to inspect available flags.
@@ -133,6 +161,7 @@ python code/run_vcdm_m2_full_benchmark_en.py --selftest
 python code/run_vcdm_torture_test_en.py --selftest
 python code/run_vcdm_rubicon2_isw_en.py --selftest
 python code/run_vcdm_rubicon3_growth_en.py --selftest
+python code/run_vcdm_m2_mnu_test_en.py --selftest
 
 python code/run_vcdm_rubicon2_isw_en.py --mode standalone --benchmark both
 python code/run_vcdm_rubicon3_growth_en.py --mode standalone --benchmark both
@@ -159,6 +188,11 @@ python code/run_vcdm_torture_test_en.py --threads 1 --packages ./packages
 # Full CAMB + Cobaya perturbation and lensing audits
 python code/run_vcdm_rubicon2_isw_en.py --mode camb-lowl --benchmark both --packages ./packages
 python code/run_vcdm_rubicon3_growth_en.py --mode camb-lensing --benchmark both --packages ./packages
+
+# Targeted free neutrino mass sum check (profile + Bayesian MCMC)
+python code/run_vcdm_m2_mnu_test_en.py --cmb camspec --sn none --profile --mcmc --packages ./packages
+python code/run_vcdm_m2_mnu_test_en.py --cmb camspec --sn pantheonplus --profile --packages ./packages
+python code/run_vcdm_m2_mnu_test_en.py --cmb pactspt --sn desdovekie --profile --mcmc --packages ./packages
 ```
 
 ---
@@ -178,10 +212,10 @@ Use GitHub's **"Cite this repository"** button (powered by [`CITATION.cff`](CITA
   author       = {Estebesov, Elnur},
   title        = {{VCDM-M2: Parameter-Free Dynamical Dark Energy from the Horizon Entropy Growth Rate}},
   year         = {2026},
-  version      = {1.0.2},
+  version      = {1.0.3},
   publisher    = {Zenodo / GitHub},
   doi          = {10.5281/zenodo.25634980},
-  url          = {https://github.com/eestebesov/vcdm-m2}
+  url          = {[https://github.com/eestebesov/vcdm-m2](https://github.com/eestebesov/vcdm-m2)}
 }
 ```
 
@@ -190,9 +224,9 @@ Use GitHub's **"Cite this repository"** button (powered by [`CITATION.cff`](CITA
 ## License
 
 * **Source code (`code/`):** licensed under the [MIT License](LICENSE).
-* **Diagnostic figures and documentation (`figures/`, `README.md`):** licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+* **Diagnostic figures, numerical reports, and documentation (`figures/`, `reports/`, `README.md`):** licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
 
-The accompanying scientific manuscript is distributed separately under its own open-access preprint / journal license (CC BY 4.0).
+The accompanying scientific manuscript is distributed separately under its own open-access license (CC BY 4.0).
 
 ---
 
